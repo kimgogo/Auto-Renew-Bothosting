@@ -368,8 +368,7 @@ def notify(status: str, extra: str = "", error: str = "", expiry: str = ""):
 
 def login(page) -> bool:
     log(f"访问 {BASE_URL}/login")
-    if not safe_goto(page, f"{BASE_URL}/login"):
-        return False
+    safe_goto(page, f"{BASE_URL}/login")
     time.sleep(3)
     # Continue with email
     try:
