@@ -429,7 +429,7 @@ def renew_once(page):
     except Exception as e:
         log(f"弹窗续期按钮点击失败: {e}", "WARN")
     time.sleep(5)
-    page.reload()
+    safe_goto(page, f"{BASE_URL}/dash/billings")
     time.sleep(5)
     new_text = page_text(page)
     new_expiry = expiry_from_page(page)
